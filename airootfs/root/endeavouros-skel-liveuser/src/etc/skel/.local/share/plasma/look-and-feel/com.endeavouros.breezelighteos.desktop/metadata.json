@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Category": "",
+        "Description": "Breeze Light EndeavourOS",
+        "Id": "com.endeavouros.breezelighteos.desktop",
+        "License": "GPLv2+",
+        "Name": "Breeze Light EndeavourOS",
+        "Website": "https://www.kde.org"
+    }
+}

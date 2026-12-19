@@ -29,7 +29,7 @@ panel.addWidget("org.kde.plasma.pager")
 
 let taskBar = panel.addWidget("org.kde.plasma.icontasks")
 taskBar.currentConfigGroup = ["General"]
-taskBar.writeConfig("launchers",["preferred://browser","preferred://filemanager","applications:org.kde.konsole.desktop","applications:eos-log-tool.desktop","applications:org.kde.spectacle.desktop","applications:calamares.desktop"])
+taskBar.writeConfig("launchers",["preferred://filemanager","applications:org.kde.konsole.desktop","preferred://browser"])
 
 panel.addWidget("org.kde.plasma.marginsseparator")
 
@@ -76,19 +76,7 @@ if (langIds.indexOf(languageId) != -1) {
     panel.addWidget("org.kde.plasma.kimpanel");
 }
 
-// modification to create standalone keyboardlayout widget
-// using LabelOverFlag
-var kbdWidget = panel.addWidget("org.kde.plasma.keyboardlayout");
-kbdWidget.currentConfigGroup = ["General"];
-kbdWidget.writeConfig("displayStyle", "LabelOverFlag");
-
-// adding systemtray but hide generic keyboardlayout widget in there
-var systray = panel.addWidget("org.kde.plasma.systemtray");
-// Set the context to the General configuration group of the system tray
-systray.currentConfigGroup = ["General"];
-// Add the keyboard layout widget to the hidden items list
-systray.writeConfig("hiddenItems", "org.kde.plasma.keyboardlayout");
-
+panel.addWidget("org.kde.plasma.systemtray")
 panel.addWidget("org.kde.plasma.digitalclock")
 panel.addWidget("org.kde.plasma.showdesktop")
 
