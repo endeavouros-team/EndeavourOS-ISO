@@ -1768,7 +1768,9 @@ _export_gpg_publickey() {
 }
 
 _make_version() {
-    local _os_release
+# change for EndeavourOS start
+    #local _os_release
+# change for EndeavourOS end
 
     _msg_info "Creating version files..."
 
