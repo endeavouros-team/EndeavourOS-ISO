@@ -1,9 +1,9 @@
 # Maintainer: EndeavourOS <info@endeavouros.com>
 
 pkgname='endeavouros-skel-liveuser'
-pkgver=2.0
+pkgver=3.0
 pkgrel=1
-pkgdesc='Liveuser specific skel setup for KDE EndeavourOS'
+pkgdesc='Liveuser skel setup for KDE/plasma EndeavourOS now wayland'
 arch=('any')
 url='https://www.endeavouros.com'
 license=('GPL3')
