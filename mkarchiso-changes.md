@@ -66,6 +66,12 @@ Version: archiso 72-1
 
 removed os-release handling in mkarchiso (16.10.2022):
 
+> **Check on every upstream merge:** `_make_version()` must NOT append `IMAGE_ID` / `IMAGE_VERSION`
+> to os-release. The live os-release is copied to the installed system, and kernel-install uses
+> `IMAGE_ID` (iso_name, e.g. `EndeavourOS_Triton`) as sort-key for the systemd-boot entries instead of `ID`.
+> This got re-enabled by upstream merges twice (fixed in 246c2bf, 2023-09-21, and again 2026-12-20
+> after b756352 from 2026-10-25).
+
 https://github.com/endeavouros-team/EndeavourOS-ISO/commit/67a5a371967b57edf21b6e8a93a2720a358571ec
 
 merged changes from latest mkarchiso on 02.10.2022 
