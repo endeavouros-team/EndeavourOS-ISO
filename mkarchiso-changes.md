@@ -1,6 +1,7 @@
 change on 2026.12.20:
 
-removed os-release handling (IMAGE_ID/IMAGE_VERSION) in mkarchiso again, got re-enabled with the archiso 91-1 remerge
+* removed os-release handling (IMAGE_ID/IMAGE_VERSION) in mkarchiso again, got re-enabled with the archiso 91-1 remerge
+* commenting local _os_release to complete (line 1771)
 
 
 change on 2026.10.26:
