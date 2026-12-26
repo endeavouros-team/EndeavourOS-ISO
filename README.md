@@ -135,6 +135,14 @@ sudo ./mkarchiso -v "."
 sudo ./mkarchiso -v "." 2>&1 | tee "eosiso_$(date -u +'%Y.%m.%d-%H:%M').log"
 ~~~
 
+# Run in private mount/PID namespaces so no mounts or processes leak from the chroot to the host
+# stay safe in full Desktop environments...
+
+~~~
+sudo unshare -m  ./mkarchiso -v "." 2>&1 | tee "eosiso_$(date -u +'%Y.%m.%d-%H:%M').log"
+~~~
+
+
 ##### 3. The .iso file appears in the `out` directory...
 
 
