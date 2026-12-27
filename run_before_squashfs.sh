@@ -69,9 +69,10 @@ echo "---> generate mirrorlist done ---> "
 pacman -Syy
 echo "---> updating package db done ---> "
 
-echo "---> backup bash configs from skel to replace after liveuser creation --->"
-mkdir -p "/root/filebackups/"
-cp -af "/etc/skel/"{".bashrc",".bash_profile"} "/root/filebackups/"
+# we do not add any custom bash configs to installed system anymore
+#echo "---> backup bash configs from skel to replace after liveuser creation --->"
+#mkdir -p "/root/filebackups/"
+#cp -af "/etc/skel/"{".bashrc",".bash_profile"} "/root/filebackups/"
 
 echo "---> Install liveuser skel (in case of conflicts use overwrite) --->"
 pacman -U --noconfirm --overwrite "/etc/skel/.bash_profile","/etc/skel/.bashrc" -- "/root/endeavouros-skel-liveuser/"*".pkg.tar.zst"
@@ -98,9 +99,10 @@ echo "---> Remove liveuser skel to clean for target skel --"
 pacman -Sy
 pacman -Rns --noconfirm -- "endeavouros-skel-liveuser"
 rm -rf "/root/endeavouros-skel-liveuser"
+rm "/root/livewall-original.png"
 
 echo "---> setup theming for root user --->"
-cp -a "/root/root-theme" "/root/.config"
+cp -a "/root/root-theme/.config" "/root/root-theme/.gtkrc-2.0" "/root/"
 rm -R "/root/root-theme"
 
 echo "---> Add builddate to motd --->"
@@ -128,8 +130,8 @@ mv "/root/endeavouros-wallpaper.png" "/etc/calamares/files/endeavouros-wallpaper
 mv "/root/livewall.png" "/usr/share/endeavouros/backgrounds/endeavouros-wallpaper.png"
 chmod 644 "/usr/share/endeavouros/backgrounds/"*".png"
 
-echo "---> install bash configs back into /etc/skel for offline install target --->"
-cp -af "/root/filebackups/"{".bashrc",".bash_profile"} "/etc/skel/"
+#echo "---> install bash configs back into /etc/skel for offline install target --->"
+#cp -af "/root/filebackups/"{".bashrc",".bash_profile"} "/etc/skel/"
 
 #echo "---> remove blacklisting nouveau out of ISO (nvidia-utils blacklist configs) --->"
 #rm "/usr/lib/modprobe.d/nvidia-utils.conf"
@@ -147,6 +149,9 @@ pacman -Qs | grep "/linux " | cut -c7- >> iso_package_versions
 pacman -Qs | grep "/mesa " | cut -c7- >> iso_package_versions
 pacman -Qs | grep "/xorg-server " | cut -c7- >> iso_package_versions
 pacman -Qs | grep "/nvidia-utils " | cut -c7- >> iso_package_versions
+pacman -Qs | grep "/nvidia-open " | cut -c7- >> iso_package_versions
+pacman -Qs | grep "/vulkan-nouveau " | cut -c7- >> iso_package_versions
+pacman -Qs | grep "/vulkan-radeon " | cut -c7- >> iso_package_versions
 mv "iso_package_versions" "/home/liveuser/"
 
 echo "---> Clean pacman log and package cache --->"
