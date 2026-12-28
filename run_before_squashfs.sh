@@ -69,10 +69,10 @@ echo "---> generate mirrorlist done ---> "
 pacman -Syy
 echo "---> updating package db done ---> "
 
-# we do not add any custom bash configs to installed system anymore
-#echo "---> backup bash configs from skel to replace after liveuser creation --->"
-#mkdir -p "/root/filebackups/"
-#cp -af "/etc/skel/"{".bashrc",".bash_profile"} "/root/filebackups/"
+# keep the stock bash skel files, the liveuser skel overwrites and later removes them
+echo "---> backup bash configs from skel to replace after liveuser creation --->"
+mkdir -p "/root/filebackups/"
+cp -af "/etc/skel/"{".bashrc",".bash_profile"} "/root/filebackups/"
 
 echo "---> Install liveuser skel (in case of conflicts use overwrite) --->"
 pacman -U --noconfirm --overwrite "/etc/skel/.bash_profile","/etc/skel/.bashrc" -- "/root/endeavouros-skel-liveuser/"*".pkg.tar.zst"
@@ -130,8 +130,9 @@ mv "/root/endeavouros-wallpaper.png" "/etc/calamares/files/endeavouros-wallpaper
 mv "/root/livewall.png" "/usr/share/endeavouros/backgrounds/endeavouros-wallpaper.png"
 chmod 644 "/usr/share/endeavouros/backgrounds/"*".png"
 
-#echo "---> install bash configs back into /etc/skel for offline install target --->"
-#cp -af "/root/filebackups/"{".bashrc",".bash_profile"} "/etc/skel/"
+echo "---> install bash configs back into /etc/skel for offline install target --->"
+cp -af "/root/filebackups/"{".bashrc",".bash_profile"} "/etc/skel/"
+rm -rf "/root/filebackups/"
 
 #echo "---> remove blacklisting nouveau out of ISO (nvidia-utils blacklist configs) --->"
 #rm "/usr/lib/modprobe.d/nvidia-utils.conf"
